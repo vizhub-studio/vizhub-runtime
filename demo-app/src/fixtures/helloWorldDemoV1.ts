@@ -1,6 +1,7 @@
 import { VizHubRuntimeFixture } from "./types";
 
 export const helloWorldDemoV1: VizHubRuntimeFixture = {
+  id: "helloWorldDemoV1",
   label: "Hello World Demo (v1)",
   status: "working",
   files: {

@@ -2,6 +2,18 @@
 
 This is a Vite demo app that imports the VizHub Runtime and exposes it for Puppeteer to use for testing. It serves as a test harness for end-to-end testing of the VizHub Runtime in a real browser environment.
 
+## Deep linking to an example
+
+Select a specific example on load with the `example` query parameter:
+
+```
+http://localhost:3001/?example=d3DemoV4
+```
+
+The value is the stable fixture id (matching the fixture filename, e.g. `helloWorldDemoV1`, `reactDemoV4TypeScript`). The matching example is run automatically and its button is marked active. An unknown id is ignored with a console warning.
+
+Clicking a button pushes the selection into the URL via `history.pushState`, so selections are shareable and back/forward navigable; navigating history re-runs the selected example.
+
 ## How the Testing Works
 
 ### Overview

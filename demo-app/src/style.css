@@ -42,6 +42,11 @@ html {
   margin-right: 0;
 }
 
+#button-container button.active {
+  outline: 3px solid #1a73e8;
+  outline-offset: 1px;
+}
+
 #viz-iframe {
   flex: 1;
   width: 100%;

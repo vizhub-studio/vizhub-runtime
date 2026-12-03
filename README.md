@@ -21,7 +21,7 @@ npm run build
 
 CI runs ESLint with the correctness-focused baseline in [`.github/ci/eslint.config.mjs`](.github/ci/eslint.config.mjs) against `src/`. Formatting is checked separately with Prettier and is intentionally excluded from the lint baseline.
 
-For interactive inspection, the package defines `npm run demo`, which starts the separate [`demo-app/`](demo-app/) development project. Demo and test success do **not** independently establish security for arbitrary untrusted scripts in a production host; review sandbox origins, worker behavior, resource permissions, and the consuming application's threat model.
+For interactive inspection, the package defines `npm run demo`, which starts the separate [`demo-app/`](demo-app/) development project. A specific example can be deep-linked with `http://localhost:3001/?example=<fixtureId>` (for example, `?example=d3DemoV4`), and selecting an example keeps the URL in sync. Demo and test success do **not** independently establish security for arbitrary untrusted scripts in a production host; review sandbox origins, worker behavior, resource permissions, and the consuming application's threat model.
 
 ## Overview
 
@@ -504,7 +504,6 @@ The hot reloading system works by:
 4. Re-executing the updated modules in the current context
 
 Unlike V3's built-in state management, V4 hot reloading relies on the application's own state management (e.g., React state, DOM state) to preserve state between updates.
-
 
 ### V4 JSON imports
 

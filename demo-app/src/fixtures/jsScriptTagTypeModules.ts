@@ -2,6 +2,7 @@ import { VizHubRuntimeFixture } from "./types";
 
 export const jsScriptTagTypeModules: VizHubRuntimeFixture =
   {
+    id: "jsScriptTagTypeModules",
     label: "Local ES Modules (v4)",
     status: "working",
     files: {
