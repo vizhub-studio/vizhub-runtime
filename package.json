@@ -28,6 +28,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "demo": "cd demo-app; npm run dev",
+    "capture-examples": "python3 demo-app/scripts/capture_examples.py",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "prettier": "prettier {*.*,**/*.*} --write",

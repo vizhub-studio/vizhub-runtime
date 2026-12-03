@@ -14,6 +14,28 @@ The value is the stable fixture id (matching the fixture filename, e.g. `helloWo
 
 Clicking a button pushes the selection into the URL via `history.pushState`, so selections are shareable and back/forward navigable; navigating history re-runs the selected example.
 
+## Capturing screenshots for every example
+
+`npm run capture-examples` opens every fixture in a real browser,
+screenshots it, and reports any console errors/warnings, uncaught page
+errors, failed requests, or broken images. It exits non-zero when a real
+problem is found, so it can be used as a repeatable investigation or a
+CI check.
+
+```bash
+# From the repository root:
+npm run capture-examples                 # headed, so you can watch
+npm run capture-examples -- --headless   # headless
+npm run capture-examples -- --example d3DemoV4
+```
+
+It reuses a running demo server, or starts `demo-app` itself if none is
+running. Screenshots and a `report.json` are written to
+`demo-app/screenshots/` (gitignored). Add `--fail-on-warnings` to also
+fail on console warnings. The script needs Python 3 and the Playwright
+package (`python3 -m pip install playwright`); it drives system Chrome by
+default (use `--channel ""` for bundled Chromium).
+
 ## How the Testing Works
 
 ### Overview
