@@ -45,7 +45,7 @@ export const updateHTML = (
       );
       html = html.replace(
         inlineTagRe,
-        `<script type="module">\n${code}\n</script>`,
+        () => `<script type="module">\n${code}\n</script>`,
       );
     } else {
       // Handle src-based scripts
@@ -55,7 +55,7 @@ export const updateHTML = (
       );
       html = html.replace(
         tagRe,
-        `<script type="module">\n${code}\n</script>`,
+        () => `<script type="module">\n${code}\n</script>`,
       );
     }
   });
