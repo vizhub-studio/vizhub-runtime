@@ -505,6 +505,32 @@ The hot reloading system works by:
 
 Unlike V3's built-in state management, V4 hot reloading relies on the application's own state management (e.g., React state, DOM state) to preserve state between updates.
 
+
+### V4 JSON imports
+
+Import a local JSON file with a default import, using the explicit extension:
+
+```js
+import tasks from "./tasks.json";
+import config from "./config.json";
+```
+
+JSON objects, arrays and primitive values are supported. Invalid JSON is
+reported as a build error with the filename. With hot reloading enabled,
+changes to imported JSON files are included in the next JavaScript bundle,
+just like changes to imported code.
+
+This is useful for persistent application data and configuration: a host
+that supports the existing `writeFile` callback can persist JSON changes
+and supply the updated file collection to `runtime.run`. The runtime
+does not persist mutations to an imported object automatically, and
+application code should keep transient interaction state separate from
+the imported data. Hot reload re-executes the module; preserving
+application state across executions remains the application's responsibility.
+
+Default imports are supported in V4. Named JSON exports and JSON imports in
+other runtime versions are not introduced by this feature.
+
 ## Key Features
 
 - **Multi-Version Runtime Support**
