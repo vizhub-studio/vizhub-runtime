@@ -7,6 +7,7 @@ import { FileCollection } from "@vizhub/viz-types";
 import { virtualFileSystem } from "..//common/virtualFileSystem.js";
 import { sucrasePlugin } from "..//common/sucrasePlugin.js";
 import { catchAll } from "./catchAll.js";
+import { jsonPlugin } from "./jsonPlugin.js";
 
 const DEBUG = true;
 
@@ -35,6 +36,7 @@ export const bundleESModule = async ({
     input,
     plugins: [
       virtualFileSystem(files),
+      jsonPlugin(),
       sucrasePlugin({
         // Enable JSX runtime
         // so we don't need to import React
