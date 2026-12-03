@@ -1,6 +1,7 @@
 import { VizHubRuntimeFixture } from "./types";
 
 export const reactD3Combo: VizHubRuntimeFixture = {
+  id: "reactD3Combo",
   label: "React + D3 Combo",
   status: "working",
   files: {

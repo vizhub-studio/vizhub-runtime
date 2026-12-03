@@ -7,23 +7,10 @@ import {
 import BuildWorker from "./buildWorker?worker";
 import { demoButtons } from "./demoButtons";
 import { fixtures } from "./fixtures";
-
-// const vizContentsArray = fixtures.map(
-//   ({ label, files, status, id }) => {
-//     return {
-//       label,
-//       status,
-//       vizContent: createVizContent(files),
-//     };
-//   },
-// );
-
-// const vizContentsMap = new Map<VizId, VizContent>(
-//   vizContentsArray.map(({ vizContent }) => [
-//     vizContent.id,
-//     vizContent,
-//   ]),
-// );
+import {
+  parseExampleId,
+  withExampleParam,
+} from "./exampleSelection";
 
 // Get the iframe from the DOM
 const iframe = document.getElementById(
@@ -67,4 +54,31 @@ const runtime: VizHubRuntime = createRuntime({
 // Expose runtime on the parent window for testing
 window.runtime = runtime;
 
-demoButtons(runtime, fixtures);
+// Render the example buttons. Selecting one updates the URL so the
+// current example is shareable and back/forward navigable.
+const controller = demoButtons(runtime, fixtures, (id) => {
+  history.pushState(
+    null,
+    "",
+    withExampleParam(window.location.search, id),
+  );
+});
+
+// Deep link support: ?example=<id>
+const initialExampleId = parseExampleId(
+  window.location.search,
+);
+if (initialExampleId) {
+  if (!controller.selectExample(initialExampleId)) {
+    console.warn(
+      `[demo] Unknown example id: "${initialExampleId}"`,
+    );
+  }
+}
+
+window.addEventListener("popstate", () => {
+  const exampleId = parseExampleId(window.location.search);
+  if (exampleId) {
+    controller.selectExample(exampleId);
+  }
+});

@@ -43,6 +43,9 @@ export const computeBundleJSV2 = async ({
     onwarn(warning, warn) {
       // Suppress "treating module as external dependency" warnings
       if (warning.code === "UNRESOLVED_IMPORT") return;
+      // Suppress non-actionable circular dependency warnings from
+      // bundled third-party sources.
+      if (warning.code === "CIRCULAR_DEPENDENCY") return;
       warn(warning);
     },
   };

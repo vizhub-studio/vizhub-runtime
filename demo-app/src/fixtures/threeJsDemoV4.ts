@@ -1,6 +1,7 @@
 import { VizHubRuntimeFixture } from "./types";
 
 export const threeJsDemoV4: VizHubRuntimeFixture = {
+  id: "threeJsDemoV4",
   label: "ThreeJS Demo (v4)",
   status: "working",
   files: {

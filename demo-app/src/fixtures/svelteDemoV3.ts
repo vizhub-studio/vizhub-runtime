@@ -1,6 +1,7 @@
 import { VizHubRuntimeFixture } from "./types";
 
 export const svelteDemoV3: VizHubRuntimeFixture = {
+  id: "svelteDemoV3",
   label: "Svelte Demo (v3)",
   status: "working",
   vizId: "9346fa307f004ac48bffd3539709e5be",

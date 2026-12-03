@@ -3,3 +3,6 @@ dist
 .aider*
 old-reference-code-from-monorepo
 .playwright-cli
+demo-app/screenshots/
+__pycache__/
+*.pyc

@@ -155,6 +155,56 @@ describe("VizHub Runtime End to End (Web Worker, iframe)", () => {
     }
   });
 
+  it("should deep link to an example via ?example=", async (context) => {
+    if (!serverAvailable || !browser) {
+      context.skip();
+    }
+
+    const page = await browser!.newPage();
+
+    try {
+      await page.goto(`${DEMO_URL}/?example=d3DemoV4`);
+
+      await page.waitForFunction(
+        () => typeof window.runtime !== "undefined",
+        { timeout: 5000 },
+      );
+
+      // The deep-linked example's button is marked active.
+      const activeLabel = await page.evaluate(() => {
+        const active = document.querySelector(
+          "#button-container button.active",
+        );
+        return active?.textContent ?? null;
+      });
+      expect(activeLabel).toBe("D3 Demo (v4)");
+
+      // Clicking another example pushes the selection into the URL.
+      await page.evaluate(() => {
+        const buttons = Array.from(
+          document.querySelectorAll(
+            "#button-container button",
+          ),
+        );
+        const target = buttons.find(
+          (button) =>
+            button.textContent === "Hello World Demo (v1)",
+        ) as HTMLButtonElement | undefined;
+        target?.click();
+      });
+
+      await page.waitForFunction(
+        () =>
+          window.location.search.includes(
+            "example=helloWorldDemoV1",
+          ),
+        { timeout: 5000 },
+      );
+    } finally {
+      await page.close();
+    }
+  });
+
   it("should handle basic code changes", async (context) => {
     if (!serverAvailable) {
       context.skip();

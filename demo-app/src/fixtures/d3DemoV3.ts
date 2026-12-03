@@ -1,6 +1,7 @@
 import { VizHubRuntimeFixture } from "./types";
 
 export const d3DemoV3: VizHubRuntimeFixture = {
+  id: "d3DemoV3",
   label: "D3 Demo (v3)",
   status: "working",
   slugKey: "joe/d3-demo-v3",
