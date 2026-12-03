@@ -94,6 +94,11 @@ export const computeBundleJSV3 = async ({
     onwarn(warning, warn) {
       // Suppress "treating module as external dependency" warnings
       if (warning.code === "UNRESOLVED_IMPORT") return;
+      // Suppress non-actionable warnings from bundled third-party CDN
+      // sources (e.g. Svelte's internal circular imports) and from the
+      // Svelte transform plugin, which do not produce a sourcemap.
+      if (warning.code === "CIRCULAR_DEPENDENCY") return;
+      if (warning.code === "SOURCEMAP_BROKEN") return;
       warn(warning);
     },
   };
