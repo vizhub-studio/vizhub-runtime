@@ -1,7 +1,7 @@
 import { FileCollection, VizId } from "@vizhub/viz-types";
 import { generateRequestId } from "./generateRequestId";
 import { BuildWorkerMessage } from "./types";
-import { BuildResult } from "../build/types";
+import { BuildResult, RuntimeProxyRoute } from "../build/types";
 
 export const setupBuild =
   ({
@@ -15,10 +15,12 @@ export const setupBuild =
     files,
     enableSourcemap,
     vizId,
+    proxyRoutes,
   }: {
     files: FileCollection;
     enableSourcemap: boolean;
     vizId?: VizId;
+    proxyRoutes?: RuntimeProxyRoute[];
   }): Promise<BuildResult | undefined> => {
     const requestId = generateRequestId();
     return new Promise<BuildResult | undefined>(
@@ -56,6 +58,7 @@ export const setupBuild =
           enableSourcemap,
           requestId,
           vizId,
+          ...(proxyRoutes?.length ? { proxyRoutes } : {}),
         };
         worker.postMessage(message);
       },
