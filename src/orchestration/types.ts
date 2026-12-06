@@ -1,7 +1,7 @@
 import type { RuntimeDiagnostic } from "../common/runtimeDiagnostic";
 // type FileCollection = Record<string, string>;
 import { FileCollection, VizId } from "@vizhub/viz-types";
-import { BuildResult } from "../build/types";
+import { BuildResult, RuntimeProxyRoute } from "../build/types";
 
 export type VizHubRuntime = {
   // Resets the iframe srcdoc when code changes.
@@ -47,6 +47,7 @@ export type BuildWorkerMessage =
       enableSourcemap: boolean;
       requestId: string;
       vizId?: VizId;
+      proxyRoutes?: RuntimeProxyRoute[];
     }
 
   // `buildResponse`

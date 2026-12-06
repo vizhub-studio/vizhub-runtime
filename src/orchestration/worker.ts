@@ -100,7 +100,7 @@ export const initWorker = () => {
 
     switch (data.type) {
       case "buildRequest": {
-        const { files, enableSourcemap, requestId, vizId } =
+        const { files, enableSourcemap, requestId, vizId, proxyRoutes } =
           data;
 
         try {
@@ -115,6 +115,7 @@ export const initWorker = () => {
             vizCache,
             vizId,
             slugCache,
+            proxyRoutes,
           });
           const message: BuildWorkerMessage = {
             type: "buildResponse",

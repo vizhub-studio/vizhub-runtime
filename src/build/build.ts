@@ -9,7 +9,7 @@ import {
   v3Build,
   VizCache,
 } from "../v3";
-import { BuildResult } from "./types";
+import { BuildResult, RuntimeProxyRoute } from "./types";
 import { vizFilesToFileCollection } from "@vizhub/viz-utils";
 import { determineRuntimeVersion } from "./determineRuntimeVersion";
 import { v2Build } from "../v2";
@@ -80,6 +80,7 @@ export const build = async ({
   vizId,
   slugCache,
   getSvelteCompiler,
+  proxyRoutes,
 }: {
   // Only required for v1 and v2 runtime
   // For v3, EITHER files OR vizCache is required
@@ -108,6 +109,9 @@ export const build = async ({
 
   // Only required for v3 runtime
   getSvelteCompiler?: () => Promise<SvelteCompiler>;
+
+  // Only supplied by the trusted host. Omitted preserves the legacy path.
+  proxyRoutes?: RuntimeProxyRoute[];
 }): Promise<BuildResult> => {
   try {
     DEBUG &&
@@ -142,6 +146,10 @@ export const build = async ({
       throw new Error("Upable to extract viz files");
     }
 
+    const routeOptions = proxyRoutes?.length
+      ? { proxyRoutes }
+      : undefined;
+    const applied = routeOptions ? { proxyRoutesApplied: true as const } : {};
     const runtimeVersion = determineRuntimeVersion(files);
     DEBUG &&
       console.log("[build] version:", runtimeVersion);
@@ -149,9 +157,10 @@ export const build = async ({
       const processedFiles = processImagesForV1(files);
       return {
         html: addRuntimeErrorHandlingToV1(
-          magicSandbox(processedFiles),
+          magicSandbox(processedFiles, routeOptions),
         ),
         runtimeVersion,
+        ...applied,
       };
     }
 
@@ -168,8 +177,9 @@ export const build = async ({
       });
       const processedFiles = processImagesForV1(v2Files); // Same processing as V1 for HTML
       return {
-        html: magicSandbox(processedFiles),
+        html: magicSandbox(processedFiles, routeOptions),
         runtimeVersion,
+        ...applied,
       };
     }
     if (runtimeVersion === "v3") {
@@ -206,7 +216,7 @@ export const build = async ({
         );
       }
 
-      return await v3Build({
+      const result = await v3Build({
         files,
         rollup,
         vizCache,
@@ -214,6 +224,15 @@ export const build = async ({
         slugCache,
         getSvelteCompiler,
       });
+      // V3 generates its own HTML instead of calling Magic Sandbox. Install
+      // the interceptor before its scripts only when host routes are supplied.
+      return routeOptions
+        ? {
+            ...result,
+            html: magicSandbox({ "index.html": result.html }, routeOptions),
+            ...applied,
+          }
+        : result;
     }
 
     if (runtimeVersion === "v4") {
@@ -242,9 +261,10 @@ export const build = async ({
       ); // Same processing as V1 for HTML
 
       return {
-        html: magicSandbox(processedFiles),
+        html: magicSandbox(processedFiles, routeOptions),
         js: v4Result.bundledJS,
         runtimeVersion,
+        ...applied,
       };
     }
     throw new Error(
