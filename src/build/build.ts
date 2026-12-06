@@ -146,7 +146,9 @@ export const build = async ({
       throw new Error("Upable to extract viz files");
     }
 
-    const routeOptions = proxyRoutes?.length ? { proxyRoutes } : undefined;
+    const routeOptions = proxyRoutes?.length
+      ? { proxyRoutes }
+      : undefined;
     const applied = routeOptions ? { proxyRoutesApplied: true as const } : {};
     const runtimeVersion = determineRuntimeVersion(files);
     DEBUG &&
@@ -177,6 +179,7 @@ export const build = async ({
       return {
         html: magicSandbox(processedFiles, routeOptions),
         runtimeVersion,
+        ...applied,
       };
     }
     if (runtimeVersion === "v3") {
@@ -224,7 +227,11 @@ export const build = async ({
       // V3 generates its own HTML instead of calling Magic Sandbox. Install
       // the interceptor before its scripts only when host routes are supplied.
       return routeOptions
-        ? { ...result, html: magicSandbox({ "index.html": result.html }, routeOptions), ...applied }
+        ? {
+            ...result,
+            html: magicSandbox({ "index.html": result.html }, routeOptions),
+            ...applied,
+          }
         : result;
     }
 
@@ -257,6 +264,7 @@ export const build = async ({
         html: magicSandbox(processedFiles, routeOptions),
         js: v4Result.bundledJS,
         runtimeVersion,
+        ...applied,
       };
     }
     throw new Error(
