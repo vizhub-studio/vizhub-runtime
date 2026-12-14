@@ -1,2 +1,4 @@
 .gitignore
 .prettierignore
+demo-app/public/favicon.svg
+demo-app/scripts/capture_examples.py

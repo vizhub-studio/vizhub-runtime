@@ -202,8 +202,8 @@ describe("VizHub Runtime v4", () => {
         evaluateInBrowser: async (page) => {
           return await page.evaluate(
             () =>
-              document.querySelector("#app h1")?.textContent ===
-              "Answer: 42",
+              document.querySelector("#app h1")
+                ?.textContent === "Answer: 42",
           );
         },
       });

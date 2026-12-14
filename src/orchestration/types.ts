@@ -1,7 +1,10 @@
 import type { RuntimeDiagnostic } from "../common/runtimeDiagnostic";
 // type FileCollection = Record<string, string>;
 import { FileCollection, VizId } from "@vizhub/viz-types";
-import { BuildResult, RuntimeProxyRoute } from "../build/types";
+import {
+  BuildResult,
+  RuntimeProxyRoute,
+} from "../build/types";
 
 export type VizHubRuntime = {
   // Resets the iframe srcdoc when code changes.

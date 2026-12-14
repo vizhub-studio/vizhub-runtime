@@ -5,7 +5,10 @@ import { VIRTUAL_PREFIX } from "../common/virtualFileSystem.js";
 export const jsonPlugin = (): Plugin => ({
   name: "vizhub-v4-json",
   transform(code, id) {
-    if (!id.startsWith(VIRTUAL_PREFIX) || !id.endsWith(".json")) {
+    if (
+      !id.startsWith(VIRTUAL_PREFIX) ||
+      !id.endsWith(".json")
+    ) {
       return null;
     }
 
@@ -14,8 +17,12 @@ export const jsonPlugin = (): Plugin => ({
       JSON.parse(code);
     } catch (error) {
       this.error(
-        "Invalid JSON in " + fileName + ": " +
-          (error instanceof Error ? error.message : String(error)),
+        "Invalid JSON in " +
+          fileName +
+          ": " +
+          (error instanceof Error
+            ? error.message
+            : String(error)),
       );
     }
 
