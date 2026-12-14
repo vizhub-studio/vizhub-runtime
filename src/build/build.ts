@@ -149,7 +149,9 @@ export const build = async ({
     const routeOptions = proxyRoutes?.length
       ? { proxyRoutes }
       : undefined;
-    const applied = routeOptions ? { proxyRoutesApplied: true as const } : {};
+    const applied = routeOptions
+      ? { proxyRoutesApplied: true as const }
+      : {};
     const runtimeVersion = determineRuntimeVersion(files);
     DEBUG &&
       console.log("[build] version:", runtimeVersion);
@@ -229,7 +231,10 @@ export const build = async ({
       return routeOptions
         ? {
             ...result,
-            html: magicSandbox({ "index.html": result.html }, routeOptions),
+            html: magicSandbox(
+              { "index.html": result.html },
+              routeOptions,
+            ),
             ...applied,
           }
         : result;

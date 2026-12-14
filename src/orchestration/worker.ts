@@ -100,8 +100,13 @@ export const initWorker = () => {
 
     switch (data.type) {
       case "buildRequest": {
-        const { files, enableSourcemap, requestId, vizId, proxyRoutes } =
-          data;
+        const {
+          files,
+          enableSourcemap,
+          requestId,
+          vizId,
+          proxyRoutes,
+        } = data;
 
         try {
           // Build HTML from the files

@@ -1,7 +1,10 @@
 import { FileCollection, VizId } from "@vizhub/viz-types";
 import { generateRequestId } from "./generateRequestId";
 import { BuildWorkerMessage } from "./types";
-import { BuildResult, RuntimeProxyRoute } from "../build/types";
+import {
+  BuildResult,
+  RuntimeProxyRoute,
+} from "../build/types";
 
 export const setupBuild =
   ({
