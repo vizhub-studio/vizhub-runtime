@@ -154,7 +154,7 @@ describe("VizHub Runtime v4", () => {
     });
   });
 
-  it.skip("should handle TypeScript support", async () => {
+  it("should handle TypeScript support", async () => {
     await testInBrowser({
       browser,
       files: typeScriptSupport,
@@ -169,4 +169,44 @@ describe("VizHub Runtime v4", () => {
       },
     });
   });
+
+  it.each(["./helper", "./helper.ts"])(
+    "renders a TSX entry that imports a typed helper via %s",
+    async (specifier) => {
+      await testInBrowser({
+        browser,
+        files: {
+          "index.html":
+            '<div id="app"></div><script type="module" src="./index.tsx"></script>',
+          "index.tsx": `
+            import { addOne } from '${specifier}';
+            const input: number = 41;
+            document.getElementById('app')!.append(
+              <h1>Answer: {addOne(input)}</h1>
+            );
+          `,
+          "helper.ts": `
+            export function addOne(value: number): number {
+              return (<number>value) + 1;
+            }
+          `,
+          // Resolve the automatic JSX runtime locally so this test is offline.
+          "react/jsx-runtime.js": `
+            export function jsxs(tag, { children }) {
+              const node = document.createElement(tag);
+              node.append(...children);
+              return node;
+            }
+          `,
+        },
+        evaluateInBrowser: async (page) => {
+          return await page.evaluate(
+            () =>
+              document.querySelector("#app h1")?.textContent ===
+              "Answer: 42",
+          );
+        },
+      });
+    },
+  );
 });

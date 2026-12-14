@@ -7,13 +7,15 @@ export function sucrasePlugin(
   return {
     name: "sucrase",
     transform(code, id) {
-      // Transform .js, .jsx, and .tsx files
-      if (!id.match(/\.(?:js|[jt]sx)$/)) {
+      const isPlainTypeScript = id.endsWith(".ts");
+      if (!/\.[jt]sx?$/.test(id)) {
         return null;
       }
 
       const result = transform(code, {
-        transforms: ["jsx", "typescript"],
+        transforms: isPlainTypeScript
+          ? ["typescript"]
+          : ["jsx", "typescript"],
 
         // For source maps
         filePath: id,
