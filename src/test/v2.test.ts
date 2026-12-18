@@ -9,6 +9,10 @@ import {
 } from "vitest";
 import { testInBrowser } from "./testInBrowser";
 import {
+  classicReactRootV2,
+  clickClassicReactCounter,
+} from "./fixtures/classicReactRoot";
+import {
   basicBundle,
   d3Import,
   d3ImportPkg,
@@ -47,6 +51,16 @@ afterAll(async () => {
 });
 
 describe("VizHub Runtime v2", () => {
+  it("mounts and updates React 18 via react-dom/client", async () => {
+    await testInBrowser({
+      browser,
+      files: classicReactRootV2,
+      expectedRuntimeVersion: "v2",
+      expectNoRuntimeErrors: true,
+      evaluateInBrowser: clickClassicReactCounter,
+    });
+  }, 15_000);
+
   it("should bundle basic imports", async () => {
     await testInBrowser({
       browser,
