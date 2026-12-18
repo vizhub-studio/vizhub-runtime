@@ -3,6 +3,10 @@ import { describe, it, beforeAll, afterAll } from "vitest";
 import { compile } from "svelte/compiler";
 import { testInBrowser } from "./testInBrowser";
 import {
+  classicReactRootV3,
+  clickClassicReactCounter,
+} from "./fixtures/classicReactRoot";
+import {
   basicIndexJS,
   jsExport,
   cssImport,
@@ -41,6 +45,16 @@ afterAll(async () => {
 });
 
 describe("VizHub Runtime v3", () => {
+  it("mounts and updates React 18 via react-dom/client", async () => {
+    await testInBrowser({
+      browser,
+      files: classicReactRootV3,
+      expectedRuntimeVersion: "v3",
+      expectNoRuntimeErrors: true,
+      evaluateInBrowser: clickClassicReactCounter,
+    });
+  }, 15_000);
+
   it("should run main without index.html", async () => {
     await testInBrowser({
       browser,
