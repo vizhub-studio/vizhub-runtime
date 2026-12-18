@@ -92,13 +92,10 @@ export async function testInBrowser({
       const result = await evaluateInBrowser(page);
       expect(result).toBeTruthy();
     }
-  } finally {
-    try {
-      if (expectNoRuntimeErrors) {
-        expect(runtimeErrors).toEqual([]);
-      }
-    } finally {
-      await page.close();
+    if (expectNoRuntimeErrors) {
+      expect(runtimeErrors).toEqual([]);
     }
+  } finally {
+    await page.close();
   }
 }
