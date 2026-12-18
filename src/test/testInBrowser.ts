@@ -8,7 +8,7 @@ import type {
 } from "@vizhub/viz-types";
 import type { SlugCache } from "../v3/slugCache";
 import type { SvelteCompiler } from "../v3/transformSvelte";
-import { build } from "../build";
+import { build, type BuildResult } from "../build";
 
 const DEBUG = false;
 
@@ -20,6 +20,8 @@ export async function testInBrowser({
   vizId,
   expectedLog,
   evaluateInBrowser,
+  expectedRuntimeVersion,
+  expectNoRuntimeErrors = false,
   getSvelteCompiler,
 }: {
   browser: Browser;
@@ -29,23 +31,31 @@ export async function testInBrowser({
   vizId?: VizId;
   expectedLog?: string | RegExp;
   evaluateInBrowser?: (page: Page) => Promise<any>;
+  expectedRuntimeVersion?: BuildResult["runtimeVersion"];
+  expectNoRuntimeErrors?: boolean;
   getSvelteCompiler?: () => Promise<SvelteCompiler>;
 }) {
   const page: Page = await browser.newPage();
   try {
     // Capture console.log output
     const logs: string[] = [];
-    page.on("console", (message) =>
-      logs.push(message.text()),
-    );
+    const runtimeErrors: string[] = [];
+    page.on("console", (message) => {
+      logs.push(message.text());
+      // Classic v3 catches main() failures and reports them to console.
+      if (message.type() === "error") {
+        runtimeErrors.push(message.text());
+      }
+    });
 
     // Capture page errors
     page.on("pageerror", (error) => {
+      runtimeErrors.push(String(error));
       console.error("[testInBrowser] pageerror:", error);
     });
 
     // Load the HTML
-    const { html } = await build({
+    const { html, runtimeVersion } = await build({
       files,
       vizCache,
       slugCache,
@@ -53,6 +63,9 @@ export async function testInBrowser({
       rollup,
       getSvelteCompiler,
     });
+    if (expectedRuntimeVersion) {
+      expect(runtimeVersion).toBe(expectedRuntimeVersion);
+    }
     await page.setContent(html);
 
     // Wait a bit for scripts to execute
@@ -78,6 +91,9 @@ export async function testInBrowser({
     if (evaluateInBrowser) {
       const result = await evaluateInBrowser(page);
       expect(result).toBeTruthy();
+    }
+    if (expectNoRuntimeErrors) {
+      expect(runtimeErrors).toEqual([]);
     }
   } finally {
     await page.close();

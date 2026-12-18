@@ -5,6 +5,7 @@ import {
   getConfiguredLibraries,
   dependencySource,
   getLicense,
+  getGlobals,
 } from "./packageJson";
 import { FileCollection } from "@vizhub/viz-types";
 
@@ -195,5 +196,29 @@ describe("packageJson", () => {
       const result = getLicense(unusualLicenseFiles);
       expect(result).toBe("MIT");
     });
+  });
+});
+
+describe("classic library globals", () => {
+  it("maps both React DOM imports to the same React 18 UMD global", () => {
+    expect(getGlobals({})).toMatchObject({
+      react: "React",
+      "react-dom": "ReactDOM",
+      "react-dom/client": "ReactDOM",
+      d3: "d3",
+    });
+  });
+
+  it("preserves an explicit client global without changing the default ReactDOM mapping", () => {
+    const globals = getGlobals({
+      vizhub: {
+        libraries: {
+          "react-dom/client": { global: "CustomReactDOM" },
+        },
+      },
+    });
+
+    expect(globals["react-dom/client"]).toBe("CustomReactDOM");
+    expect(globals["react-dom"]).toBe("ReactDOM");
   });
 });

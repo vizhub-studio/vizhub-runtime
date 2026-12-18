@@ -123,6 +123,8 @@ const defaultGlobals = {
   d3: "d3",
   react: "React",
   "react-dom": "ReactDOM",
+  // Classic React 18 UMD exposes createRoot on the same global.
+  "react-dom/client": "ReactDOM",
 };
 
 export const getGlobals = (
