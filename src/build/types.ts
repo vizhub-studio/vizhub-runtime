@@ -19,6 +19,10 @@ export type BuildResult = {
   // The compiler consumed the host routes before generating HTML.
   proxyRoutesApplied?: true;
 
+  // Present only for a configured media route compiled with a sandbox
+  // supporting native raster image sources. Not a resource access grant.
+  rasterMediaProxyApplied?: true;
+
   // The version of the runtime used to build the HTML.
   runtimeVersion: runtimeVersion;
 
