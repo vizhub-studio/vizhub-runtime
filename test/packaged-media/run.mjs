@@ -52,7 +52,9 @@ try {
   page.on("request", (req) => {
     if (
       /^https?:/.test(req.url()) &&
-      /^\/assets\/v[1-4]\//.test(new URL(req.url()).pathname)
+      /^\/assets\/v[1-4]\//.test(
+        new URL(req.url()).pathname,
+      )
     )
       rawAssetGets.push(req.url());
   });
