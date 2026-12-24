@@ -6,7 +6,9 @@ const packageJson = JSON.stringify({
   vizhub: {
     libraries: {
       react: { path: "/umd/react.production.min.js" },
-      "react-dom": { path: "/umd/react-dom.production.min.js" },
+      "react-dom": {
+        path: "/umd/react-dom.production.min.js",
+      },
     },
   },
 });
@@ -29,7 +31,9 @@ function Counter() {
 
 export const classicReactRootV2: FileCollection = {
   "index.html": '<div id="root"></div>',
-  "index.js": counter + `
+  "index.js":
+    counter +
+    `
     createRoot(document.getElementById("root")).render(
       React.createElement(Counter),
     );
@@ -38,7 +42,9 @@ export const classicReactRootV2: FileCollection = {
 };
 
 export const classicReactRootV3: FileCollection = {
-  "index.js": counter + `
+  "index.js":
+    counter +
+    `
     export function main(container) {
       const root = createRoot(container);
       root.render(React.createElement(Counter));
@@ -50,12 +56,16 @@ export const classicReactRootV3: FileCollection = {
 
 export async function clickClassicReactCounter(page: Page) {
   await page.waitForFunction(
-    () => document.querySelector("#counter")?.textContent === "0",
+    () =>
+      document.querySelector("#counter")?.textContent ===
+      "0",
     { timeout: 3_000 },
   );
   await page.click("#counter");
   await page.waitForFunction(
-    () => document.querySelector("#counter")?.textContent === "1",
+    () =>
+      document.querySelector("#counter")?.textContent ===
+      "1",
     { timeout: 3_000 },
   );
   return true;

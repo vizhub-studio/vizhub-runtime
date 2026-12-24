@@ -218,7 +218,9 @@ describe("classic library globals", () => {
       },
     });
 
-    expect(globals["react-dom/client"]).toBe("CustomReactDOM");
+    expect(globals["react-dom/client"]).toBe(
+      "CustomReactDOM",
+    );
     expect(globals["react-dom"]).toBe("ReactDOM");
   });
 });
