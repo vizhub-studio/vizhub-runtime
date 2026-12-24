@@ -1,4 +1,5 @@
-import { magicSandbox } from "magic-sandbox";
+import * as sandboxCompiler from "magic-sandbox";
+import { proxyRouteReceipts } from "./proxyRouteReceipts";
 import { FileCollection } from "@vizhub/viz-types";
 import type { RollupBuild, RollupOptions } from "rollup";
 import {
@@ -149,9 +150,10 @@ export const build = async ({
     const routeOptions = proxyRoutes?.length
       ? { proxyRoutes }
       : undefined;
-    const applied = routeOptions
-      ? { proxyRoutesApplied: true as const }
-      : {};
+    const applied = proxyRouteReceipts(
+      proxyRoutes,
+      sandboxCompiler,
+    );
     const runtimeVersion = determineRuntimeVersion(files);
     DEBUG &&
       console.log("[build] version:", runtimeVersion);
@@ -159,7 +161,10 @@ export const build = async ({
       const processedFiles = processImagesForV1(files);
       return {
         html: addRuntimeErrorHandlingToV1(
-          magicSandbox(processedFiles, routeOptions),
+          sandboxCompiler.magicSandbox(
+            processedFiles,
+            routeOptions,
+          ),
         ),
         runtimeVersion,
         ...applied,
@@ -179,7 +184,10 @@ export const build = async ({
       });
       const processedFiles = processImagesForV1(v2Files); // Same processing as V1 for HTML
       return {
-        html: magicSandbox(processedFiles, routeOptions),
+        html: sandboxCompiler.magicSandbox(
+          processedFiles,
+          routeOptions,
+        ),
         runtimeVersion,
         ...applied,
       };
@@ -231,7 +239,7 @@ export const build = async ({
       return routeOptions
         ? {
             ...result,
-            html: magicSandbox(
+            html: sandboxCompiler.magicSandbox(
               { "index.html": result.html },
               routeOptions,
             ),
@@ -266,7 +274,10 @@ export const build = async ({
       ); // Same processing as V1 for HTML
 
       return {
-        html: magicSandbox(processedFiles, routeOptions),
+        html: sandboxCompiler.magicSandbox(
+          processedFiles,
+          routeOptions,
+        ),
         js: v4Result.bundledJS,
         runtimeVersion,
         ...applied,

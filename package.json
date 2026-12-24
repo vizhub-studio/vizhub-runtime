@@ -34,7 +34,8 @@
     "prettier": "prettier {*.*,**/*.*} --write",
     "upgrade": "ncu -u",
     "upgrade:no-ts": "ncu -u --reject typescript,typescript-eslint",
-    "preflight": "npm run build && npm run prettier && npm test && npm run typecheck"
+    "preflight": "npm run build && npm run prettier && npm test && npm run typecheck",
+    "test:packaged-media": "npm run build && node test/packaged-media/run.mjs"
   },
   "keywords": [],
   "author": "Curran Kelleher",

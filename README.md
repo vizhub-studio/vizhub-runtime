@@ -1002,3 +1002,7 @@ Supports runtime versions v1–v4 with Rollup bundling, Svelte compilation, cros
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+### Hosted raster media acceptance
+
+For host-configured media routes, check `buildResult.rasterMediaProxyApplied === true` before treating the **loaded worker** as raster-capable. The older `proxyRoutesApplied` receipt alone also occurs with audio/video-only compilers. See the [local browser acceptance matrix and package release gate](test/packaged-media/README.md).
