@@ -4,6 +4,7 @@ import {
   getConfiguredLibraries,
   dependencySource,
 } from "../common/packageJson";
+import { transform } from "sucrase";
 import { getRuntimeErrorHandlerScript } from "../common/runtimeErrorHandling";
 
 const DEBUG = false;
@@ -56,6 +57,39 @@ const injectBeforeClose = (
     `${markup}${closing}`,
   );
 
+/** True when a browser can run the file as is, without bundling. */
+const isPlainScript = (code: string): boolean => {
+  if (/^\s*(?:import|export)\b/m.test(code)) return false;
+  try {
+    // With no transforms enabled, JSX and TypeScript fail to parse.
+    transform(code, { transforms: [] });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * True when the page body already loads a plain index.js itself. Adding the
+ * bundle as well would run the same code twice. The author's own tag is the
+ * one to keep: other scripts on the page may use globals it defines.
+ */
+const bodyRunsIndexJS = (
+  html: string,
+  files: FileCollection,
+): boolean => {
+  const code = files["index.js"];
+  if (code === undefined || !isPlainScript(code))
+    return false;
+  const visible = html.replace(/<!--[\s\S]*?-->/g, "");
+  const body = visible.slice(
+    Math.max(0, visible.search(/<body\b/i)),
+  );
+  return /<script\b[^>]*\ssrc=["'](?:\.\/)?index\.js["'][^>]*>\s*<\/script>/i.test(
+    body,
+  );
+};
+
 /* ------------------------------------------------------------------ */
 /*  core logic                                                        */
 /* ------------------------------------------------------------------ */
@@ -105,7 +139,7 @@ const injectScripts = (
     );
   }
 
-  /* -------------------- ensure exactly ONE bundle.js -------------- */
+  /* -------------------- run the entry point exactly ONCE ---------- */
   const needBundle =
     files["bundle.js"] !== undefined ||
     files["index.js"] !== undefined;
@@ -133,7 +167,10 @@ const injectScripts = (
         );
       })();
 
-    if (!oneInBody) {
+    const alreadyRuns =
+      matches.length === 0 && bodyRunsIndexJS(html, files);
+
+    if (!oneInBody && !alreadyRuns) {
       // wipe them all, then inject a clean one at the end of <body>
       html = html.replace(bundleRe, "");
       html = injectBeforeClose(html, "</body>", bundleTag);

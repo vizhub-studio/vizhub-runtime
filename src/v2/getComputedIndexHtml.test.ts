@@ -217,4 +217,50 @@ describe("v2 getComputedIndexHtml", () => {
     );
     expect(d3Script).not.toBeNull();
   });
+
+  describe("when index.html loads index.js itself", () => {
+    const page = (head: string, body: string) =>
+      `<!DOCTYPE html><html><head>${head}</head><body>${body}</body></html>`;
+    const tag = '<script src="index.js"></script>';
+    const plain = 'document.body.append("Hello");';
+    const compute = (html: string, js: string) =>
+      getComputedIndexHtml({
+        "index.html": html,
+        "index.js": js,
+      });
+
+    it.each([
+      tag,
+      '<script src="./index.js"></script>',
+      "<script defer src='index.js'></script>",
+    ])("does not run a plain script twice: %s", (own) => {
+      const result = compute(page("", own), plain);
+      expect(result).toContain(own);
+      expect(result).not.toContain("bundle.js");
+    });
+
+    it.each([
+      [
+        "imports",
+        'import { select } from "d3";\nselect("body");',
+      ],
+      ["JSX", "ReactDOM.render(<p>Hi</p>, root);"],
+    ])("still bundles code with %s", (_name, js) => {
+      expect(compute(page("", tag), js)).toContain(
+        '<script src="bundle.js"></script>',
+      );
+    });
+
+    it("still bundles when the only tag is in the head", () => {
+      expect(compute(page(tag, ""), plain)).toContain(
+        "bundle.js",
+      );
+    });
+
+    it("ignores a commented-out tag", () => {
+      expect(
+        compute(page("", `<!-- ${tag} -->`), plain),
+      ).toContain('<script src="bundle.js"></script>');
+    });
+  });
 });
