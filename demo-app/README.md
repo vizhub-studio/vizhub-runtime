@@ -14,6 +14,18 @@ The value is the stable fixture id (matching the fixture filename, e.g. `helloWo
 
 Clicking a button pushes the selection into the URL via `history.pushState`, so selections are shareable and back/forward navigable; navigating history re-runs the selected example.
 
+## Audio Showcase Demo (v2)
+
+Open `http://localhost:3001/?example=audioShowcaseDemo` or choose the
+button directly after Image Showcase. The V2 fixture uses a classic
+`bundle.js` entry and an ordinary `<audio controls>` element. Press Play
+to hear a quiet two-second reference tone. Pause, resume, or replay using
+the native audio controls; the status line follows playback.
+
+The WAV is checked into `public/audio-showcase/` and served from the
+same demo app, not synthesized in the browser. This is a local-file
+playback example, not an upload, private asset proxy, or storage demo.
+
 ## Capturing screenshots for every example
 
 `npm run capture-examples` opens every fixture in a real browser,

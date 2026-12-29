@@ -3,6 +3,7 @@ import { d3DemoV3 } from "./d3DemoV3";
 import { d3DemoV4 } from "./d3DemoV4";
 import { d3DemoV3WithViz } from "./d3DemoV3WithViz";
 import { helloWorldDemoV1 } from "./helloWorldDemoV1";
+import { audioShowcaseDemo } from "./audioShowcaseDemo";
 import { imageShowcaseDemo } from "./imageShowcaseDemo";
 import { jsScriptTagTypeModules } from "./jsScriptTagTypeModules";
 import { reactDemoV2 } from "./reactDemoV2";
@@ -18,6 +19,7 @@ import { svelteDemoV3 } from "./svelteDemoV3";
 export const fixtures: Array<VizHubRuntimeFixture> = [
   helloWorldDemoV1,
   imageShowcaseDemo,
+  audioShowcaseDemo,
   reactDemoV2,
   reactDemoV2jsxExt,
   d3DemoV2,
