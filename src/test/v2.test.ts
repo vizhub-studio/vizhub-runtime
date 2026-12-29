@@ -61,6 +61,30 @@ describe("VizHub Runtime v2", () => {
     });
   }, 15_000);
 
+  it("runs index.js once when index.html also loads it", async () => {
+    await testInBrowser({
+      browser,
+      files: {
+        "index.html":
+          '<!DOCTYPE html><html><head></head><body><script src="index.js"></script><script>drawAgain();</script></body></html>',
+        "index.js":
+          'function drawAgain() { document.body.append(document.createElement("em")); }\ndocument.body.append(document.createElement("svg"));',
+      },
+      expectedRuntimeVersion: "v2",
+      expectNoRuntimeErrors: true,
+      evaluateInBrowser: async (page) => {
+        expect(
+          await page.$$eval("svg", (e) => e.length),
+        ).toBe(1);
+        // Globals stay available to the page's other scripts.
+        expect(
+          await page.$$eval("em", (e) => e.length),
+        ).toBe(1);
+        return true;
+      },
+    });
+  });
+
   it("should bundle basic imports", async () => {
     await testInBrowser({
       browser,
